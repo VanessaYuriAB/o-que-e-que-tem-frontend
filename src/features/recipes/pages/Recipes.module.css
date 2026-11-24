@@ -29,9 +29,9 @@
 .recipes__item {
   background-color: rgba(35, 142, 62, 0.271);
   padding: 1em;
+  padding-inline: 1.5em;
   border: 1px solid #ffffff;
   width: 100%;
-  height: 250px;
 }
 
 .recipes__item_searched {
@@ -61,7 +61,6 @@
 
 .recipes__toast {
   margin-bottom: 1rem;
-
   padding: 1em;
   width: 80%;
 }
@@ -83,11 +82,6 @@
     align-items: center;
   }
 
-  .recipes__list {
-    flex-direction: row;
-    column-gap: 2rem;
-  }
-
   .recipes__list_searched {
     flex-wrap: wrap; /* fallback */
     flex-wrap: balance; /* navegadores compatíveis */
@@ -105,5 +99,43 @@
   .recipes__toast {
     display: flex;
     align-items: center;
+  }
+}
+
+/* n=Notebooks / tablets paisagem */
+
+@media (min-width: 992px) {
+  .recipes__list {
+    flex-direction: row;
+    column-gap: 2rem;
+    align-items: baseline;
+  }
+
+  .recipes__item {
+    height: 400px;
+    overflow-y: auto;
+
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: #b87333 #f5f5f5;
+  }
+
+  /* Chrome, Edge, Opera */
+  .recipes__item::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .recipes__item::-webkit-scrollbar-track {
+    background: #f5f5f5;
+    border-radius: 8px;
+  }
+
+  .recipes__item::-webkit-scrollbar-thumb {
+    background: #b87333;
+    border-radius: 8px;
+  }
+
+  .recipes__item::-webkit-scrollbar-thumb:hover {
+    background: #9c5f28;
   }
 }

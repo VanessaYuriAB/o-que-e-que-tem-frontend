@@ -71,11 +71,16 @@ function Recipes() {
       <ul className={styles.recipes__list}>
         {todayRecipes.map((recipe) => {
           return (
-            <li className={styles.recipes__item} key={recipe.id}>
+            <li className={styles.recipes__item} key={recipe._id}>
               <RecipeCard
-                name={recipe.name}
+                title={recipe.title}
+                category={recipe.category}
+                description={recipe.description}
+                prepTime={recipe.prepTime}
+                servings={recipe.servings}
+                difficulty={recipe.difficulty}
                 ingredients={recipe.ingredients}
-                preparation={recipe.preparation}
+                instructions={recipe.instructions}
               />
             </li>
           );
@@ -90,7 +95,7 @@ function Recipes() {
           onSubmit={handleSubmit} /*noValidate*/
         >
           <label className={styles.recipes__label} htmlFor="search">
-            Pesquise você mesmo :)
+            Pesquise você mesmo. Você pode pesquisar pelo nome do prato ou por ingredientes :)
           </label>
           <Input
             className={styles.recipes__input}
@@ -122,12 +127,17 @@ function Recipes() {
             return (
               <li
                 className={`${styles.recipes__item} ${styles.recipes__item_searched}`}
-                key={recipe.id}
+                key={recipe._id}
               >
                 <RecipeCard
-                  name={recipe.name}
+                  title={recipe.title}
+                  category={recipe.category}
+                  description={recipe.description}
+                  prepTime={recipe.prepTime}
+                  servings={recipe.servings}
+                  difficulty={recipe.difficulty}
                   ingredients={recipe.ingredients}
-                  preparation={recipe.preparation}
+                  instructions={recipe.instructions}
                 />
               </li>
             );

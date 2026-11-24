@@ -8,6 +8,19 @@
   text-align: center;
 }
 
+.card__ingredients {
+  margin-top: 2rem;
+}
+
+.card__time,
+.card__servings,
+.card__difficulty {
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  height: 30px;
+}
+
 /* Tablet e acima */
 
 @media (min-width: 768px) {
