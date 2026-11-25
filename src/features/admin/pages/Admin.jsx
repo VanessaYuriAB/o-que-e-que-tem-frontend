@@ -1,0 +1,55 @@
+import { NavLink, Outlet } from 'react-router-dom';
+import useAuthStore from '../../../store/useAuthStore.js';
+import styles from './Admin.module.css';
+
+function Admin() {
+  const user = useAuthStore((state) => state.user);
+
+  const customClassName = ({ isActive }) =>
+    `${styles.admin__link} nav__link link-to-button ${isActive ? styles['admin__link_active'] : ''}`;
+
+  return (
+    <section className={`${styles.admin} ${styles.content__admin}`}>
+      <div className={styles.admin__box}>
+        <h1 className={styles.admin__title}>Olá, admin {user.userName}!</h1>
+        <h2 className={styles.admin__subtitle}>
+          Aqui está o seu painel administrativo para gerenciamento desta super cozinha.
+        </h2>
+      </div>
+
+      <nav className={styles.admin__nav} aria-label="Ações do perfil.">
+        <ul className={`${styles.admin__list} nav__list`}>
+          <li className={styles.admin__item}>
+            <NavLink className={customClassName} to="delivery-admin">
+              Pedidos delivery
+            </NavLink>
+          </li>
+          <li className={styles.admin__item}>
+            <NavLink className={customClassName} to="drive-thru-admin">
+              Pedidos drive-thru
+            </NavLink>
+          </li>
+          <li className={styles.admin__item}>
+            <NavLink className={customClassName} to="msgs-admin">
+              Responder mensagens de clientes
+            </NavLink>
+          </li>
+          <li className={styles.admin__item}>
+            <NavLink className={customClassName} to="add-product-admin">
+              Adicionar novo produto
+            </NavLink>
+          </li>
+          <li className={styles.admin__item}>
+            <NavLink className={customClassName} to="remove-product-admin">
+              Remover produto
+            </NavLink>
+          </li>
+        </ul>
+      </nav>
+
+      <Outlet />
+    </section>
+  );
+}
+
+export default Admin;
