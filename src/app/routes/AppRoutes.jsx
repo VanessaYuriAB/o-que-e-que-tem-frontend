@@ -7,6 +7,7 @@ import NotFound from '../../pages/not-found/NotFound.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
 import PublicRoute from './PublicRoute.jsx';
 import SubscriptionRoute from './SubscriptionRoute.jsx';
+import AdminRoute from './AdminRoute.jsx';
 
 const Home = lazy(() => import('../../pages/home/Home.jsx'));
 const Login = lazy(() => import('../../features/auth/pages/login/Login.jsx'));
@@ -38,6 +39,22 @@ const AboutUs = lazy(() => import('../../pages/about-us/AboutUs.jsx'));
 const OurImpact = lazy(() => import('../../pages/our-impact/OurImpact.jsx'));
 const Partner = lazy(() => import('../../features/partner/pages/Partner.jsx'));
 const Recipes = lazy(() => import('../../features/recipes/pages/Recipes.jsx'));
+const Admin = lazy(() => import('../../features/admin/pages/Admin.jsx'));
+const DeliveryAdmin = lazy(
+  () => import('../../features/admin/pages/components/delivery-admin/DeliveryAdmin.jsx')
+);
+const DriveThruAdmin = lazy(
+  () => import('../../features/admin/pages/components/drive-thru-admin/DriveThruAdmin.jsx')
+);
+const MsgsAdmin = lazy(
+  () => import('../../features/admin/pages/components/msgs-admin/MsgsAdmin.jsx')
+);
+const AddProductAdmin = lazy(
+  () => import('../../features/admin/pages/components/add-product-admin/AddProductAdmin.jsx')
+);
+const RemoveProductAdmin = lazy(
+  () => import('../../features/admin/pages/components/remove-product-admin/RemoveProductAdmin.jsx')
+);
 
 function AppRoutes() {
   return (
@@ -186,7 +203,69 @@ function AppRoutes() {
             />
           </Route>
 
+          {/* Admin */}
+          <Route
+            path="admin"
+            element={
+              <AdminRoute>
+                <Admin />
+              </AdminRoute>
+            }
+          >
+            {/* index: rota padrão dentro do admin, renderiza quando acessar '/admin' */}
+            <Route
+              index
+              element={
+                <AdminRoute>
+                  <MsgsAdmin />
+                </AdminRoute>
+              }
+            />
+
+            <Route
+              path="delivery-admin"
+              element={
+                <AdminRoute>
+                  <DeliveryAdmin />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="drive-thru-admin"
+              element={
+                <AdminRoute>
+                  <DriveThruAdmin />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="msgs-admin"
+              element={
+                <AdminRoute>
+                  <MsgsAdmin />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="add-product-admin"
+              element={
+                <AdminRoute>
+                  <AddProductAdmin />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="remove-product-admin"
+              element={
+                <AdminRoute>
+                  <RemoveProductAdmin />
+                </AdminRoute>
+              }
+            />
+          </Route>
+
           {/* 404 - NOT FOUND (ROTA DE FALLBACK, PÚBLICA) */}
+
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
