@@ -31,12 +31,12 @@ function Admin() {
           </li>
           <li className={styles.admin__item}>
             <NavLink className={customClassName} to="msgs-admin">
-              Responder mensagens de clientes
+              Mensagens de clientes
             </NavLink>
           </li>
           <li className={styles.admin__item}>
             <NavLink className={customClassName} to="add-product-admin">
-              Adicionar novo produto
+              Adicionar produto
             </NavLink>
           </li>
           <li className={styles.admin__item}>
