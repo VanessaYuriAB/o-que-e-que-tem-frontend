@@ -30,6 +30,9 @@ const FAKE_ERRORS = {
 
   getTodayRecipes: false,
   getSearchRecipes: false,
+
+  getOrdersByToday: false,
+  getSubscriptionOrdersByToday: false,
 };
 
 export default FAKE_ERRORS;
