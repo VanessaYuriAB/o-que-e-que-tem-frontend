@@ -6,9 +6,12 @@ import styles from './Sidebar.module.css';
 function Sidebar() {
   const user = useAuthStore((state) => state.user);
 
-  // Link de subscription só aparece se não estiver logado e não for assinante
+  // Link de subscription renderiza apenas deslogado e para logados não assinantes
+  // Link de admin renderiza apenas logado com perfil administrativo
   const sidebarLinks = (user ? sidebarLinksLoggedOn : sidebarLinksLoggedOff).filter(
-    (link) => !(user?.subscription && link.to === '/subscription')
+    (link) =>
+      !(user?.subscription && link.to === '/subscription') &&
+      !(user?.role === 'user' && link.to === '/admin')
   );
 
   const customClassName = ({ isActive }) =>

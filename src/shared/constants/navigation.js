@@ -5,7 +5,10 @@ import imgLogout from '../../assets/icons/logout.svg';
 
 /* Sidebar */
 
-const sidebarLinkOn = { to: '/profile', label: 'PERFIL' };
+const sidebarLinksOn = [
+  { to: '/admin', label: 'DASHBOARD' },
+  { to: '/profile', label: 'PERFIL' },
+];
 
 const sidebarLinksFixed = [
   { to: '/order-tracker', label: 'LOCALIZAR PEDIDO' },
@@ -16,7 +19,7 @@ const sidebarLinksFixed = [
   { to: '/about-us', label: 'SOBRE A GENTE' },
 ];
 
-export const sidebarLinksLoggedOn = [sidebarLinkOn, ...sidebarLinksFixed];
+export const sidebarLinksLoggedOn = [...sidebarLinksOn, ...sidebarLinksFixed];
 
 export const sidebarLinksLoggedOff = sidebarLinksFixed;
 
