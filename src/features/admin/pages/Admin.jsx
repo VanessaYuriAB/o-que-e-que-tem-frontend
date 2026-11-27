@@ -1,12 +1,30 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import useAuthStore from '../../../store/useAuthStore.js';
 import styles from './Admin.module.css';
+import useAdmin from '../hooks/useAdmin.js';
+import { useEffect } from 'react';
+import Loader from '../../../shared/components/ui/loader/Loader.jsx';
+import Toast from '../../../shared/components/ui/toast/Toast.jsx';
 
 function Admin() {
   const user = useAuthStore((state) => state.user);
 
+  const { loadOrders, ordersLoading, ordersLocalError, orders } = useAdmin();
+
+  useEffect(() => {
+    loadOrders();
+  }, [loadOrders]);
+
   const customClassName = ({ isActive }) =>
     `${styles.admin__link} nav__link link-to-button ${isActive ? styles['admin__link_active'] : ''}`;
+
+  if (ordersLoading) {
+    return <Loader className={styles['admin__loader']} />;
+  }
+
+  if (ordersLocalError) {
+    return <Toast className={styles['admin__toast']} message={ordersLocalError.message} />;
+  }
 
   return (
     <section className={`${styles.admin} ${styles.content__admin}`}>
@@ -47,7 +65,7 @@ function Admin() {
         </ul>
       </nav>
 
-      <Outlet />
+      <Outlet context={orders} />
     </section>
   );
 }
