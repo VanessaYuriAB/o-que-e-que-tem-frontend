@@ -4,44 +4,45 @@ import * as adminService from '../services/adminService.js';
 import errorHandler from '../../../shared/utils/errorHandler.js';
 
 function useAdmin() {
-  const [deliveryLoading, setDeliveryLoading] = useState(false);
-  const [deliveryLocalError, setDeliveryLocalError] = useState(null);
-  const [deliveryOrders, setDeliveryOrders] = useState([]);
+  const [orders, setOrders] = useState([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
+  const [ordersLocalError, setOrdersLocalError] = useState(null);
 
   const { setGlobalErrorAction } = useAuthStore.getState();
 
-  // DeliveryAdmin (consumido em efeito)
-  const getDeliveryOrders = useCallback(async () => {
-    setDeliveryLoading(true);
-    setDeliveryLocalError(null);
-    setDeliveryOrders([]);
+  // Busca pedidos totais, para cálculos de derivados (consumido em efeito)
+  const loadOrders = useCallback(async () => {
+    setOrdersLoading(true);
+    setOrdersLocalError(null);
+    setOrders([]);
 
     setGlobalErrorAction(null);
 
     try {
-      const orders = await adminService.getOrdersByToday();
+      const orders = await adminService.getOrdersByTodayAndTomorrow();
+      const subscriptionsOrders = await adminService.getSubscriptionOrdersByTodayAndTomorrow();
 
-      const deliveryOrders = orders.filter((order) => order.method === 'delivery');
+      const allTypesOfOrders = [...orders, ...subscriptionsOrders];
 
-      console.log('pedidos avulsos delivery', deliveryOrders);
+      console.log('pedidos totais', allTypesOfOrders);
 
-      setDeliveryOrders(deliveryOrders);
+      setOrders(allTypesOfOrders);
     } catch (error) {
       const handledError = errorHandler(error);
 
-      setDeliveryOrders([]);
+      setOrders([]);
 
       if (handledError.scope === 'global') {
         setGlobalErrorAction(handledError);
       } else if (handledError.scope === 'local') {
-        setDeliveryLocalError(handledError);
+        setOrdersLocalError(handledError);
       }
     } finally {
-      setDeliveryLoading(false);
+      setOrdersLoading(false);
     }
   }, [setGlobalErrorAction]);
 
-  return { getDeliveryOrders, deliveryLoading, deliveryLocalError, deliveryOrders };
+  return { loadOrders, ordersLoading, ordersLocalError, orders };
 }
 
 export default useAdmin;
