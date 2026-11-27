@@ -4,13 +4,13 @@ import itemsMenu from './fakeMenuDb.js';
 const subscriptionOrder1 = {
   _id: 'subscriptionOrder-1',
   owner: user1._id,
-  createdAt: new Date('2026-08-31T10:00:56').toISOString(),
+  createdAt: new Date('2026-11-23T10:00:56').toISOString(),
 
   orderNumber: 'S202609094814',
 
   meal: 'pate',
   method: user1.subscriptionDetails.method,
-  day: new Date('2026-09-01T10:00:56').toISOString(),
+  day: new Date('2026-11-24T10:00:56').toISOString(),
   time: '10:50',
 
   customerSnapshot: {
@@ -78,13 +78,13 @@ const subscriptionOrder1 = {
 const subscriptionOrder2 = {
   _id: 'subscriptionOrder-2',
   owner: user1._id,
-  createdAt: new Date('2026-09-02T10:40:27').toISOString(),
+  createdAt: new Date('2026-11-25T10:40:27').toISOString(),
 
   orderNumber: 'S202609091521',
 
   meal: 'sopa',
   method: user1.subscriptionDetails.method,
-  day: new Date('2026-09-03T10:40:27').toISOString(),
+  day: new Date('2026-11-26T10:40:27').toISOString(),
   time: '11:20',
 
   customerSnapshot: {
@@ -138,13 +138,13 @@ const subscriptionOrder2 = {
 const subscriptionOrder3 = {
   _id: 'subscriptionOrder-3',
   owner: user2._id,
-  createdAt: new Date('2026-09-03T19:02:18').toISOString(),
+  createdAt: new Date('2026-11-26T19:02:18').toISOString(),
 
   orderNumber: 'S202609091522',
 
   meal: 'creme',
   method: user2.subscriptionDetails.method,
-  day: new Date('2026-09-04T19:02:18').toISOString(),
+  day: new Date('2026-11-27T19:02:18').toISOString(),
   time: '19:45',
 
   customerSnapshot: {

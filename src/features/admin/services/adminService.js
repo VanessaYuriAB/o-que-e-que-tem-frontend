@@ -5,23 +5,32 @@ import apiFetch from '../../../services/api.js';
 import decideMockOrApi from '../../../shared/utils/helperMockOrApi.js';
 import subscriptionOrders from '../../../mocks/fakeSubscriptionOrdersDb.js';
 
-// Buscar pedidos avulsos por data atual
-export async function getOrdersByToday() {
+// Buscar pedidos avulsos por data atual e data seguinte
+export async function getOrdersByTodayAndTomorrow() {
   const today = new Date();
   const todayString = today.toISOString().split('T')[0];
 
+  const tomorrow = new Date(today); // cópia
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const tomorrowString = tomorrow.toISOString().split('T')[0];
+
   try {
     const mockFn = async () => {
-      if (FAKE_ERRORS.getOrdersByToday) {
-        await fakeApiError('mockFn com err = true no getOrdersByToday do adminService');
+      if (FAKE_ERRORS.getOrdersByTodayAndTomorrow) {
+        await fakeApiError('mockFn com err = true no getOrdersByTodayAndTomorrow do adminService');
       }
 
       // Simula a verificação do servidor
-      const ordersFinded = orders.filter((order) => order.createdAt.split('T')[0] === todayString);
+      const todayOrders = orders.filter((order) => order.createdAt.split('T')[0] === todayString);
+      const tomorrowOrders = orders.filter(
+        (order) => order.createdAt.split('T')[0] === tomorrowString
+      );
 
-      console.log('tds pedidos avulsos', ordersFinded);
+      const findedOrders = [...todayOrders, ...tomorrowOrders];
 
-      return await fakeApi(ordersFinded);
+      console.log('tds pedidos avulsos', findedOrders);
+
+      return await fakeApi(findedOrders);
     };
 
     const apiFn = async () => {
@@ -32,19 +41,21 @@ export async function getOrdersByToday() {
 
     return Array.isArray(data) ? data : [];
   } catch (cause) {
-    throw new Error('Falha no adminService.getOrdersByToday', { cause });
+    throw new Error('Falha no adminService.getOrdersByTodayAndTomorrow', { cause });
   }
 }
 
-// Buscar pedidos de assinatura por data atual
-export async function getSubscriptionOrdersByToday() {
+// Buscar pedidos de assinatura por data atual e data seguinte
+export async function getSubscriptionOrdersByTodayAndTomorrow() {
   const today = new Date();
   const todayString = today.toISOString().split('T')[0];
 
   try {
     const mockFn = async () => {
-      if (FAKE_ERRORS.getSubscriptionOrdersByToday) {
-        await fakeApiError('mockFn com err = true no getSubscriptionOrdersByToday do adminService');
+      if (FAKE_ERRORS.getSubscriptionOrdersByTodayAndTomorrow) {
+        await fakeApiError(
+          'mockFn com err = true no getSubscriptionOrdersByTodayAndTomorrow do adminService'
+        );
       }
 
       // Simula a verificação do servidor
@@ -65,6 +76,6 @@ export async function getSubscriptionOrdersByToday() {
 
     return Array.isArray(data) ? data : [];
   } catch (cause) {
-    throw new Error('Falha no adminService.getSubscriptionOrdersByToday', { cause });
+    throw new Error('Falha no adminService.getSubscriptionOrdersByTodayAndTomorrow', { cause });
   }
 }
