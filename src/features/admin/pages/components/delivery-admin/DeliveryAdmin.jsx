@@ -1,4 +1,4 @@
-import DeliveryAdminTables from './components/delivery-admin-tables/DeliveryAdminTables.jsx';
+import DeliveryAdminTables from './components/DeliveryAdminTables.jsx';
 import { useOutletContext } from 'react-router-dom';
 import useOrdersDerived from '../../../hooks/useOrdersDerived.js';
 

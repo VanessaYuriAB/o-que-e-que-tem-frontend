@@ -1,6 +1,6 @@
 import { useOutletContext } from 'react-router-dom';
 import useOrdersDerived from '../../../hooks/useOrdersDerived.js';
-import DriveThruAdminTables from './components/drive-thru-admin-tables/DriveThruAdminTables.jsx';
+import DriveThruAdminTables from './components/DriveThruAdminTables.jsx';
 
 function DriveThruAdmin() {
   const orders = useOutletContext();
