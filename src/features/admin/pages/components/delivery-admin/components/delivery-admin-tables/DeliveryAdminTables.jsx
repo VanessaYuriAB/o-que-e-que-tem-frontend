@@ -51,15 +51,29 @@ function DeliveryAdminTables({ deliveryOrders }) {
               <td className="tables__td">
                 {order.amount ? `${order.amount} / ${order.payment}` : '-'}
               </td>
-              <td className="tables__td">{order.time ? order.time : '-'}</td>
               <td className="tables__td">
-                {order.addressSnapshot?.address} / {order.addressSnapshot?.number} /{' '}
-                {order.addressSnapshot?.complement} / {order.addressSnapshot?.district} /{' '}
-                {order.addressSnapshot?.cep}
+                {order.orderNumber.startsWith('S')
+                  ? order.time
+                  : order.createdAt
+                    ? new Date(order.createdAt).toLocaleTimeString('pt-BR', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })
+                    : '-'}
+              </td>
+              <td className="tables__td">
+                <p className="tables__td-item">
+                  {order.addressSnapshot?.address} / {order.addressSnapshot?.number} /{' '}
+                  {order.addressSnapshot?.complement}
+                </p>
+                <p className="tables__td-item">
+                  {order.addressSnapshot?.district} / {order.addressSnapshot?.cep}
+                </p>
               </td>
               <td className="tables__td">{order.obs ? order.obs : '-'}</td>
               <td className="tables__td">
-                {order.customerSnapshot?.email} / {order.customerSnapshot?.tel}
+                <p className="tables__td-item">{order.customerSnapshot?.tel}</p>
+                <p className="tables__td-item">{order.customerSnapshot?.email}</p>
               </td>
               <td className="tables__td">{order.customerSnapshot?.userName}</td>
               <td className="tables__td">
@@ -111,15 +125,29 @@ function DeliveryAdminTables({ deliveryOrders }) {
               <td className="tables__td">
                 {order.amount ? `${order.amount} / ${order.payment}` : '-'}
               </td>
-              <td className="tables__td">{order.time ? order.time : '-'}</td>
               <td className="tables__td">
-                {order.addressSnapshot?.address} / {order.addressSnapshot?.number} /{' '}
-                {order.addressSnapshot?.complement} / {order.addressSnapshot?.district} /{' '}
-                {order.addressSnapshot?.cep}
+                {order.orderNumber.startsWith('S')
+                  ? order.time
+                  : order.createdAt
+                    ? new Date(order.createdAt).toLocaleTimeString('pt-BR', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })
+                    : '-'}
+              </td>
+              <td className="tables__td">
+                <p className="tables__td-item">
+                  {order.addressSnapshot?.address} / {order.addressSnapshot?.number} /{' '}
+                  {order.addressSnapshot?.complement}
+                </p>
+                <p className="tables__td-item">
+                  {order.addressSnapshot?.district} / {order.addressSnapshot?.cep}
+                </p>
               </td>
               <td className="tables__td">{order.obs ? order.obs : '-'}</td>
               <td className="tables__td">
-                {order.customerSnapshot?.email} / {order.customerSnapshot?.tel}
+                <p className="tables__td-item">{order.customerSnapshot?.tel}</p>
+                <p className="tables__td-item">{order.customerSnapshot?.email}</p>
               </td>
               <td className="tables__td">{order.customerSnapshot?.userName}</td>
               <td className="tables__td">
