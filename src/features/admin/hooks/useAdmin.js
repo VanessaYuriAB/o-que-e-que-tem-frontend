@@ -8,6 +8,10 @@ function useAdmin() {
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [ordersLocalError, setOrdersLocalError] = useState(null);
 
+  const [updateLoading, setUpdateLoading] = useState(null); // por _id
+  const [updateErrorId, setUpdateErrorId] = useState(null); // por _id
+  const [updateLocalError, setUpdateLocalError] = useState(null);
+
   const { setGlobalErrorAction } = useAuthStore.getState();
 
   // Busca pedidos totais, para cálculos de derivados (consumido em efeito)
@@ -42,7 +46,43 @@ function useAdmin() {
     }
   }, [setGlobalErrorAction]);
 
-  return { loadOrders, ordersLoading, ordersLocalError, orders };
+  // Atualiza 'status' de pedidos totais
+  const updateOrderStatus = async (order) => {
+    setUpdateLoading(order._id);
+    setUpdateErrorId(null);
+    setUpdateLocalError(null);
+
+    setGlobalErrorAction(null);
+
+    try {
+      const updated = await adminService.confirmOrderStatus(order);
+
+      console.log('atualização de status de entrega', updated);
+    } catch (error) {
+      const handledError = errorHandler(error);
+
+      setUpdateErrorId(order._id);
+
+      if (handledError.scope === 'global') {
+        setGlobalErrorAction(handledError);
+      } else if (handledError.scope === 'local') {
+        setUpdateLocalError(handledError);
+      }
+    } finally {
+      setUpdateLoading(null);
+    }
+  };
+
+  return {
+    loadOrders,
+    ordersLoading,
+    ordersLocalError,
+    orders,
+    updateOrderStatus,
+    updateLoading,
+    updateErrorId,
+    updateLocalError,
+  };
 }
 
 export default useAdmin;
