@@ -3,7 +3,7 @@ import useOrdersDerived from '../../../hooks/useOrdersDerived.js';
 import DriveThruAdminTables from './components/DriveThruAdminTables.jsx';
 
 function DriveThruAdmin() {
-  const orders = useOutletContext();
+  const { orders } = useOutletContext();
 
   const { driveThruOrders } = useOrdersDerived(orders);
 

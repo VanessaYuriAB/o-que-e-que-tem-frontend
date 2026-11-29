@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
+import Button from '../../../../../../shared/components/ui/button/Button.jsx';
+import { useOutletContext } from 'react-router-dom';
 
 function DriveThruAdminTables({ driveThruOrders }) {
+  const { updateOrderStatus, updateLoading, updateErrorId, updateLocalError } = useOutletContext();
+
   const today = new Date();
 
   const tomorrow = new Date(today); // cópia
@@ -24,6 +28,14 @@ function DriveThruAdminTables({ driveThruOrders }) {
     (acc, order) => acc + (order.amount ?? 0),
     0
   );
+
+  const confirmStatus = async (order) => {
+    const confirmed = window.confirm('Confirmar entrega deste pedido?');
+
+    if (!confirmed) return;
+
+    await updateOrderStatus(order);
+  };
 
   return (
     <div className="tables admin__drive-tables">
@@ -73,7 +85,26 @@ function DriveThruAdminTables({ driveThruOrders }) {
                   </ul>
                 ))}
               </td>
-              <td className="tables__td">FALSE</td>
+              <td className="tables__td">
+                {order.status === 'pendente' ? (
+                  <Button
+                    className="tables__status-button"
+                    type="button"
+                    onClick={() => confirmStatus(order)}
+                    disabled={updateLoading === order._id}
+                  >
+                    {updateLoading === order._id ? 'Confirmando...' : `${order.status}`}
+                  </Button>
+                ) : (
+                  `${order.status}`
+                )}
+
+                {updateErrorId === order._id && (
+                  <p className="tables__error">
+                    {updateLocalError?.message || 'Falha ao atualizar'}
+                  </p>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -137,7 +168,26 @@ function DriveThruAdminTables({ driveThruOrders }) {
                   </ul>
                 ))}
               </td>
-              <td className="tables__td">FALSE</td>
+              <td className="tables__td">
+                {order.status === 'pendente' ? (
+                  <Button
+                    className="tables__status-button"
+                    type="button"
+                    onClick={() => confirmStatus(order)}
+                    disabled={updateLoading === order._id}
+                  >
+                    {updateLoading === order._id ? 'Confirmando...' : `${order.status}`}
+                  </Button>
+                ) : (
+                  `${order.status}`
+                )}
+
+                {updateErrorId === order._id && (
+                  <p className="tables__error">
+                    {updateLocalError?.message || 'Falha ao atualizar'}
+                  </p>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>

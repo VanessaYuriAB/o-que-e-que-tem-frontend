@@ -10,7 +10,7 @@ const subscriptionOrder1 = {
 
   meal: 'pate',
   method: user1.subscriptionDetails.method,
-  day: new Date('2026-11-24T10:00:56').toISOString(),
+  day: new Date('2026-11-29T10:00:56').toISOString(),
   time: '10:50',
 
   customerSnapshot: {
@@ -73,6 +73,8 @@ const subscriptionOrder1 = {
   ],*/
 
   obs: user1.infoText,
+
+  status: 'entregue',
 };
 
 const subscriptionOrder2 = {
@@ -84,7 +86,7 @@ const subscriptionOrder2 = {
 
   meal: 'sopa',
   method: user1.subscriptionDetails.method,
-  day: new Date('2026-11-26T10:40:27').toISOString(),
+  day: new Date('2026-11-29T10:40:27').toISOString(),
   time: '11:20',
 
   customerSnapshot: {
@@ -133,6 +135,8 @@ const subscriptionOrder2 = {
   ],*/
 
   obs: user1.infoText,
+
+  status: 'entregue',
 };
 
 const subscriptionOrder3 = {
@@ -144,7 +148,7 @@ const subscriptionOrder3 = {
 
   meal: 'creme',
   method: user2.subscriptionDetails.method,
-  day: new Date('2026-11-27T19:02:18').toISOString(),
+  day: new Date('2026-11-29T19:02:18').toISOString(),
   time: '19:45',
 
   customerSnapshot: {
@@ -207,6 +211,8 @@ const subscriptionOrder3 = {
   ],*/
 
   obs: user2.infoText,
+
+  status: 'entregue',
 };
 
 const subscriptionOrders = [subscriptionOrder1, subscriptionOrder2, subscriptionOrder3];

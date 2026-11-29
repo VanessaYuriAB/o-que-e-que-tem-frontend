@@ -4,7 +4,7 @@ import itemsMenu from './fakeMenuDb.js';
 const order1 = {
   _id: 'order-1',
   owner: user2._id,
-  createdAt: new Date('2026-11-27T11:09:46').toISOString(),
+  createdAt: new Date('2026-11-29T11:09:46').toISOString(),
 
   orderNumber: '202608052114',
 
@@ -73,12 +73,14 @@ const order1 = {
   ],*/
 
   obs: user2.infoText,
+
+  status: 'entregue',
 };
 
 const order2 = {
   _id: 'order-2',
   owner: user3._id,
-  createdAt: new Date('2026-11-28T17:40:03').toISOString(),
+  createdAt: new Date('2026-11-29T17:40:03').toISOString(),
 
   orderNumber: '202608053314',
 
@@ -133,12 +135,14 @@ const order2 = {
   ],*/
 
   obs: user3.infoText,
+
+  status: 'pendente',
 };
 
 const order3 = {
   _id: 'order-3',
   owner: user3._id,
-  createdAt: new Date('2026-11-28T18:26:32').toISOString(),
+  createdAt: new Date('2026-11-29T18:26:32').toISOString(),
 
   orderNumber: '202608053914',
 
@@ -207,6 +211,8 @@ const order3 = {
   ],*/
 
   obs: user3.infoText,
+
+  status: 'pendente',
 };
 
 const orders = [order1, order2, order3];
