@@ -3,7 +3,7 @@ import { useOutletContext } from 'react-router-dom';
 import useOrdersDerived from '../../../hooks/useOrdersDerived.js';
 
 function DeliveryAdmin() {
-  const orders = useOutletContext();
+  const { orders } = useOutletContext();
 
   const { deliveryOrders } = useOrdersDerived(orders);
 
