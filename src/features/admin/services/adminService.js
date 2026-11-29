@@ -79,3 +79,49 @@ export async function getSubscriptionOrdersByTodayAndTomorrow() {
     throw new Error('Falha no adminService.getSubscriptionOrdersByTodayAndTomorrow', { cause });
   }
 }
+
+// Confirmar entrega de pedidos (avulsos e de assinatura)
+export async function confirmOrderStatus(order) {
+  try {
+    const mockFn = async () => {
+      if (FAKE_ERRORS.confirmOrderStatus) {
+        await fakeApiError('mockFn com err = true no confirmOrderStatus do adminService');
+      }
+
+      // Simula a atualização no servidor, sem persistência local, apenas para desenvolver o fluxo
+      if (order.orderNumber.startsWith('S')) {
+        const subscriptionOrder = subscriptionOrders.find(
+          (subscriptionOrder) => subscriptionOrder._id === order._id
+        );
+
+        if (subscriptionOrder === undefined) {
+          await fakeApiError(`O pedido ${order.orderNumber} não foi localizado`, 404);
+        }
+
+        subscriptionOrder.status = 'entregue';
+
+        return await fakeApi(subscriptionOrder);
+      } else {
+        const oneOffOrder = orders.find((item) => item._id === order._id);
+
+        if (oneOffOrder === undefined) {
+          await fakeApiError(`O pedido ${order.orderNumber} não foi localizado`, 404);
+        }
+
+        oneOffOrder.status = 'entregue';
+
+        return await fakeApi(oneOffOrder);
+      }
+    };
+
+    const apiFn = async () => {
+      return await apiFetch(`/admin/status/all-orders/${order._id}?n=${order.orderNumber}`);
+    };
+
+    const { data } = await decideMockOrApi(mockFn, apiFn);
+
+    return typeof data === 'object' ? data : {};
+  } catch (cause) {
+    throw new Error('Falha no adminService.confirmOrderStatus', { cause });
+  }
+}
