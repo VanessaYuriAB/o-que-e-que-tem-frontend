@@ -9,7 +9,17 @@ import Toast from '../../../shared/components/ui/toast/Toast.jsx';
 function Admin() {
   const user = useAuthStore((state) => state.user);
 
-  const { loadOrders, ordersLoading, ordersLocalError, orders } = useAdmin();
+  const {
+    loadOrders,
+    ordersLoading,
+    ordersLocalError,
+    orders,
+    updateOrderStatus,
+    updateLoading,
+    updateErrorId,
+    updateLocalError,
+    update,
+  } = useAdmin();
 
   useEffect(() => {
     loadOrders();
@@ -65,7 +75,16 @@ function Admin() {
         </ul>
       </nav>
 
-      <Outlet context={orders} />
+      <Outlet
+        context={{
+          orders,
+          updateOrderStatus,
+          updateLoading,
+          updateErrorId,
+          updateLocalError,
+          update,
+        }}
+      />
     </section>
   );
 }
