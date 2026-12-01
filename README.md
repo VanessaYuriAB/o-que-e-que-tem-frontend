@@ -1103,6 +1103,39 @@ Assim `mock` e API usam exatamente o mesmo formato de dados.
 A interface converte datas para formatos específicos apenas quando necessário, como na exibição
 localizada ao usuário ou no preenchimento de campos HTML do tipo `date`.
 
+A evolução para a versão Full Stack trouxe também novos desafios relacionados à consistência
+temporal entre frontend, backend e banco de dados.
+
+Os pedidos avulsos e os pedidos de assinatura exigem tratamentos distintos:
+
+- `createdAt` representa um instante real de criação do pedido;
+- `day` representa uma data agendada para preparo ou entrega.
+
+Durante a implementação do painel administrativo foi necessário revisar a estratégia de consulta
+dessas informações para evitar inconsistências causadas por conversões automáticas entre horário
+local e UTC.
+
+A solução adotada passou a diferenciar explicitamente:
+
+```text
+createdAt
+↓
+instante real de criação
+↓
+consulta por intervalo de datas locais
+
+day
+↓
+data agendada
+↓
+consulta por intervalo de datas UTC
+```
+
+Essa separação eliminou cenários em que pedidos válidos poderiam ser agrupados incorretamente ou
+excluídos das consultas devido a diferenças entre datas locais e datas armazenadas em UTC,
+aumentando a previsibilidade das consultas administrativas e a consistência entre frontend, backend
+e MongoDB.
+
 ### Separação de responsabilidades
 
 A evolução do projeto também exigiu sucessivas refatorações para:
@@ -1244,6 +1277,7 @@ Durante o desenvolvimento foram estudados e aplicados conceitos como:
 - fluxo completo de checkout;
 - padronização de datas utilizando `ISO 8601`;
 - tratamento de `timezone` e formatação localizada;
+- distinção entre datas de evento (`createdAt`) e datas de agenda (`day`);
 - gerenciamento de estado com Zustand;
 - persistência avançada com Zustand;
 - reidratação de estado após autenticação;
@@ -1329,6 +1363,10 @@ do usuário, modelagem de negócio e flexibilidade dos fluxos da aplicação.
 - Home
 - Receitas
 
+#### Em desenvolvimento
+
+- Painel do lojista (dashboard admin)
+
 #### Planejado
 
 - Loader avançado
@@ -1339,7 +1377,7 @@ do usuário, modelagem de negócio e flexibilidade dos fluxos da aplicação.
 - TypeScript
 - Preferências alimentares avançadas
 
-### Backend (em evolução)
+### Backend (em desenvolvimento)
 
 - Node.js
 - Express
@@ -1351,7 +1389,6 @@ do usuário, modelagem de negócio e flexibilidade dos fluxos da aplicação.
 
 ### Evolução do Produto
 
-- Painel do lojista (dashboard admin)
 - Gestão de estoque
 - Delivery com agendamento
 
