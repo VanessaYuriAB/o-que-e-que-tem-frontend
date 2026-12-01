@@ -38,7 +38,8 @@ const getNextDate = (daysOn, schedules, fromDate = new Date()) => {
     const weekday = date.getDay();
 
     if (validDays.includes(weekday)) {
-      date.setHours(0, 0, 0, 0); // para evitar problema de fuso horário > .toISOString() > JavaScript converte de 'Horário de Brasília (-03:00)' para 'UTC'
+      date.setHours(0, 0, 0, 0); // normaliza a data para meia-noite antes da conversão para ISO,
+      // evitando que o horário atual influencie a data agendada > .toISOString() > JavaScript converte de 'Horário de Brasília (-03:00)' para 'UTC'
       return date;
     }
   }

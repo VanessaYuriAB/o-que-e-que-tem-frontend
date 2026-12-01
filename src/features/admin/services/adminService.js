@@ -4,16 +4,10 @@ import orders from '../../../mocks/fakeOrdersDb.js';
 import apiFetch from '../../../services/api.js';
 import decideMockOrApi from '../../../shared/utils/helperMockOrApi.js';
 import subscriptionOrders from '../../../mocks/fakeSubscriptionOrdersDb.js';
+import { todayString, tomorrowString } from '../utils/getLocalDateString.js';
 
 // Buscar pedidos avulsos por data atual e data seguinte
 export async function getOrdersByTodayAndTomorrow() {
-  const today = new Date();
-  const todayString = today.toISOString().split('T')[0];
-
-  const tomorrow = new Date(today); // cópia
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const tomorrowString = tomorrow.toISOString().split('T')[0];
-
   try {
     const mockFn = async () => {
       if (FAKE_ERRORS.getOrdersByTodayAndTomorrow) {
@@ -47,9 +41,6 @@ export async function getOrdersByTodayAndTomorrow() {
 
 // Buscar pedidos de assinatura por data atual e data seguinte
 export async function getSubscriptionOrdersByTodayAndTomorrow() {
-  const today = new Date();
-  const todayString = today.toISOString().split('T')[0];
-
   try {
     const mockFn = async () => {
       if (FAKE_ERRORS.getSubscriptionOrdersByTodayAndTomorrow) {
@@ -60,7 +51,9 @@ export async function getSubscriptionOrdersByTodayAndTomorrow() {
 
       // Simula a verificação do servidor
       const subscriptionOrdersFinded = subscriptionOrders.filter(
-        (subscriptionOrder) => subscriptionOrder.day.split('T')[0] === todayString
+        (subscriptionOrder) =>
+          subscriptionOrder.day.split('T')[0] === todayString ||
+          subscriptionOrder.day.split('T')[0] === tomorrowString
       );
 
       console.log('tds pedidos de assinatura', subscriptionOrdersFinded);

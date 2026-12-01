@@ -1,25 +1,25 @@
 import PropTypes from 'prop-types';
 import { useOutletContext } from 'react-router-dom';
 import Button from '../../../../../../shared/components/ui/button/Button.jsx';
+import {
+  todayString,
+  tomorrowString,
+  today,
+  tomorrow,
+} from '../../../../utils/getLocalDateString.js';
 
 function DeliveryAdminTables({ deliveryOrders }) {
   const { updateOrderStatus, updateLoading, updateErrorId, updateLocalError } = useOutletContext();
 
-  const today = new Date();
-
-  const tomorrow = new Date(today); // cópia
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
   const todayAllOrdersTypes = deliveryOrders.filter(
     (order) =>
-      order.createdAt?.split('T')[0] === today.toISOString().split('T')[0] ||
-      order.day?.split('T')[0] === today.toISOString().split('T')[0]
+      order.createdAt?.split('T')[0] === todayString || order.day?.split('T')[0] === todayString
   );
 
   const tomorrowAllOrdersTypes = deliveryOrders.filter(
     (order) =>
-      order.createdAt?.split('T')[0] === tomorrow.toISOString().split('T')[0] ||
-      order.day?.split('T')[0] === tomorrow.toISOString().split('T')[0]
+      order.createdAt?.split('T')[0] === tomorrowString ||
+      order.day?.split('T')[0] === tomorrowString
   );
 
   const totalAmountToday = todayAllOrdersTypes.reduce((acc, order) => acc + (order.amount ?? 0), 0);

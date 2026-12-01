@@ -1,25 +1,25 @@
 import PropTypes from 'prop-types';
 import Button from '../../../../../../shared/components/ui/button/Button.jsx';
 import { useOutletContext } from 'react-router-dom';
+import {
+  todayString,
+  tomorrowString,
+  today,
+  tomorrow,
+} from '../../../../utils/getLocalDateString.js';
 
 function DriveThruAdminTables({ driveThruOrders }) {
   const { updateOrderStatus, updateLoading, updateErrorId, updateLocalError } = useOutletContext();
 
-  const today = new Date();
-
-  const tomorrow = new Date(today); // cópia
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
   const todayAllOrdersTypes = driveThruOrders.filter(
     (order) =>
-      order.createdAt?.split('T')[0] === today.toISOString().split('T')[0] ||
-      order.day?.split('T')[0] === today.toISOString().split('T')[0]
+      order.createdAt?.split('T')[0] === todayString || order.day?.split('T')[0] === todayString
   );
 
   const tomorrowAllOrdersTypes = driveThruOrders.filter(
     (order) =>
-      order.createdAt?.split('T')[0] === tomorrow.toISOString().split('T')[0] ||
-      order.day?.split('T')[0] === tomorrow.toISOString().split('T')[0]
+      order.createdAt?.split('T')[0] === tomorrowString ||
+      order.day?.split('T')[0] === tomorrowString
   );
 
   const totalAmountToday = todayAllOrdersTypes.reduce((acc, order) => acc + (order.amount ?? 0), 0);
