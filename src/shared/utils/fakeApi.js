@@ -6,7 +6,7 @@ export function fakeApi(data, status = 200, delay = 500) {
   });
 }
 
-/* apiFetch retorna: return { data, status: response.status }; // para o caso de DELETE 204 com data null */
+/* apiFetch retorna: return { data, status: response.status }; // para casos de 204 No Content (data null) */
 
 export function fakeApiError(message = 'Erro de api', status = 500, data = null, delay = 500) {
   return new Promise((_, reject) => {

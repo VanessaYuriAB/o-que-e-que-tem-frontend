@@ -38,7 +38,7 @@ const apiFetch = async (
         : { type: 'api', status: response.status, message: 'Erro na requisição HTTP' }; // lança objeto de erro com objeto (tbm de erro) original da API ou msg fallback // cobre erros da API
     }
 
-    return { data, status: response.status }; // para o caso de DELETE 204 com data null
+    return { data, status: response.status }; // para casos de 204 No Content (data null)
   } catch (error) {
     if (error.type === 'api') {
       throw error;

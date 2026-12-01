@@ -10,7 +10,7 @@ const subscriptionOrder1 = {
 
   meal: 'pate',
   method: user1.subscriptionDetails.method,
-  day: new Date('2026-12-01T00:00:00').toISOString(),
+  day: new Date('2026-12-02T00:00:00').toISOString(),
   time: '10:50',
 
   customerSnapshot: {
@@ -86,7 +86,7 @@ const subscriptionOrder2 = {
 
   meal: 'sopa',
   method: user1.subscriptionDetails.method,
-  day: new Date('2026-12-01T00:00:00').toISOString(),
+  day: new Date('2026-12-02T00:00:00').toISOString(),
   time: '11:20',
 
   customerSnapshot: {
@@ -148,7 +148,7 @@ const subscriptionOrder3 = {
 
   meal: 'creme',
   method: user2.subscriptionDetails.method,
-  day: new Date('2026-12-01T00:00:00').toISOString(),
+  day: new Date('2026-12-02T00:00:00').toISOString(),
   time: '19:45',
 
   customerSnapshot: {

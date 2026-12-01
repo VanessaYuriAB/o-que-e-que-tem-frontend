@@ -55,9 +55,9 @@ function useAdmin() {
     setGlobalErrorAction(null);
 
     try {
-      const updated = await adminService.confirmOrderStatus(order);
+      await adminService.confirmOrderStatus(order);
 
-      console.log('atualização de status de entrega', updated);
+      await loadOrders();
     } catch (error) {
       const handledError = errorHandler(error);
 

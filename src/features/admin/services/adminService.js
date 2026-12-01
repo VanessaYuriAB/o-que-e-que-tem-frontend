@@ -93,7 +93,7 @@ export async function confirmOrderStatus(order) {
 
         subscriptionOrder.status = 'entregue';
 
-        return await fakeApi(subscriptionOrder);
+        return await fakeApi(null, 204); // 204 No Content
       } else {
         const oneOffOrder = orders.find((item) => item._id === order._id);
 
@@ -103,17 +103,18 @@ export async function confirmOrderStatus(order) {
 
         oneOffOrder.status = 'entregue';
 
-        return await fakeApi(oneOffOrder);
+        return await fakeApi(null, 204); // 204 No Content
       }
     };
 
     const apiFn = async () => {
-      return await apiFetch(`/admin/status/all-orders/${order._id}?n=${order.orderNumber}`);
+      return await apiFetch(`/admin/status/all-orders/${order._id}?n=${order.orderNumber}`, {
+        method: 'PATCH',
+        // sem reqBody > sem header (definido em apiFetch)
+      });
     };
 
-    const { data } = await decideMockOrApi(mockFn, apiFn);
-
-    return typeof data === 'object' ? data : {};
+    await decideMockOrApi(mockFn, apiFn); // 204 No Content
   } catch (cause) {
     throw new Error('Falha no adminService.confirmOrderStatus', { cause });
   }
