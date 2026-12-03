@@ -35,6 +35,8 @@ const FAKE_ERRORS = {
   getSubscriptionOrdersByTodayAndTomorrow: false,
 
   confirmOrderStatus: false,
+
+  registerNewProduct: false,
 };
 
 export default FAKE_ERRORS;

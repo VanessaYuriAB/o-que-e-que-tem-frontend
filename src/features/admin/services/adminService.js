@@ -5,9 +5,10 @@ import apiFetch from '../../../services/api.js';
 import decideMockOrApi from '../../../shared/utils/helperMockOrApi.js';
 import subscriptionOrders from '../../../mocks/fakeSubscriptionOrdersDb.js';
 import { todayString, tomorrowString } from '../utils/getLocalDateString.js';
+import itemsMenu from '../../../mocks/fakeMenuDb.js';
 
 // Buscar pedidos avulsos por data atual e data seguinte
-export async function getOrdersByTodayAndTomorrow() {
+async function getOrdersByTodayAndTomorrow() {
   try {
     const mockFn = async () => {
       if (FAKE_ERRORS.getOrdersByTodayAndTomorrow) {
@@ -40,7 +41,7 @@ export async function getOrdersByTodayAndTomorrow() {
 }
 
 // Buscar pedidos de assinatura por data atual e data seguinte
-export async function getSubscriptionOrdersByTodayAndTomorrow() {
+async function getSubscriptionOrdersByTodayAndTomorrow() {
   try {
     const mockFn = async () => {
       if (FAKE_ERRORS.getSubscriptionOrdersByTodayAndTomorrow) {
@@ -74,7 +75,7 @@ export async function getSubscriptionOrdersByTodayAndTomorrow() {
 }
 
 // Confirmar entrega de pedidos (avulsos e de assinatura)
-export async function confirmOrderStatus(order) {
+async function confirmOrderStatus(order) {
   try {
     const mockFn = async () => {
       if (FAKE_ERRORS.confirmOrderStatus) {
@@ -119,3 +120,60 @@ export async function confirmOrderStatus(order) {
     throw new Error('Falha no adminService.confirmOrderStatus', { cause });
   }
 }
+
+// Cadastrar novo produto
+async function registerNewProduct(newProduct) {
+  try {
+    const mockFn = async () => {
+      if (FAKE_ERRORS.registerNewProduct) {
+        await fakeApiError('mockFn com err = true no registerNewProduct do adminService');
+      }
+
+      const productExists = itemsMenu.some((item) => {
+        return (
+          item.productName === newProduct.productName &&
+          item.partnerName === newProduct.partnerName &&
+          item.availableUntil === newProduct.availableUntil
+        );
+      });
+
+      if (productExists) {
+        await fakeApiError('Falha no adminService.registerNewProduct: Produto já cadastrado', 409);
+      }
+
+      const newProductData = {
+        _id: String(itemsMenu.length + 1),
+        productName: newProduct.productName,
+        category: newProduct.category,
+        qtyAvailable: newProduct.qtyAvailable,
+        partnerName: newProduct.partnerName,
+        availableUntil: newProduct.availableUntil,
+      };
+
+      itemsMenu.push(newProductData);
+
+      return await fakeApi(newProductData, 201);
+    };
+
+    const apiFn = async () => {
+      return await apiFetch('/admin/menu', {
+        method: 'POST',
+        // header já definido em apiFetch
+        reqBody: newProduct, // captura dados do escopo externo via closure
+      });
+    };
+
+    const { data } = await decideMockOrApi(mockFn, apiFn);
+
+    return typeof data === 'object' ? data : {};
+  } catch (cause) {
+    throw new Error('Falha no adminService.registerNewProduct', { cause });
+  }
+}
+
+export {
+  getOrdersByTodayAndTomorrow,
+  getSubscriptionOrdersByTodayAndTomorrow,
+  confirmOrderStatus,
+  registerNewProduct,
+};

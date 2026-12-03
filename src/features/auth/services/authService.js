@@ -26,7 +26,7 @@ export async function register(newUserData) {
         await fakeApiError('mockFn com err = true no register do authService');
       }
 
-      const userExists = users.find((u) => {
+      const userExists = users.some((u) => {
         return u.email === newUserData.email;
       });
 
