@@ -12,6 +12,10 @@ function useAdmin() {
   const [updateErrorId, setUpdateErrorId] = useState(null); // por _id
   const [updateLocalError, setUpdateLocalError] = useState(null);
 
+  const [addLoading, setAddLoading] = useState(false);
+  const [addSuccess, setAddSuccess] = useState(null);
+  const [addLocalError, setAddLocalError] = useState(null);
+
   const { setGlobalErrorAction } = useAuthStore.getState();
 
   // Busca pedidos totais, para cálculos de derivados (consumido em efeito)
@@ -73,6 +77,37 @@ function useAdmin() {
     }
   };
 
+  // Cadastra novo produto no menu
+  const registerProductMenu = async (product) => {
+    setAddLoading(true);
+    setAddSuccess(null);
+    setAddLocalError(null);
+
+    setGlobalErrorAction(null);
+
+    try {
+      const newProduct = await adminService.registerNewProduct(product);
+
+      console.log(newProduct.productName);
+
+      setAddSuccess(newProduct.productName);
+
+      return { success: true };
+    } catch (error) {
+      const handledError = errorHandler(error);
+
+      if (handledError.scope === 'global') {
+        setGlobalErrorAction(handledError);
+      } else if (handledError.scope === 'local') {
+        setAddLocalError(handledError);
+      }
+
+      return { success: false };
+    } finally {
+      setAddLoading(false);
+    }
+  };
+
   return {
     loadOrders,
     ordersLoading,
@@ -82,6 +117,10 @@ function useAdmin() {
     updateLoading,
     updateErrorId,
     updateLocalError,
+    registerProductMenu,
+    addLoading,
+    addSuccess,
+    addLocalError,
   };
 }
 

@@ -1,6 +1,9 @@
 import Input from '../../../../../../shared/components/ui/input/Input.jsx';
 import Button from '../../../../../../shared/components/ui/button/Button.jsx';
 import { useState } from 'react';
+import useAdmin from '../../../../hooks/useAdmin.js';
+import Loader from '../../../../../../shared/components/ui/loader/Loader.jsx';
+import Toast from '../../../../../../shared/components/ui/toast/Toast.jsx';
 
 function AddProductAdminForm() {
   const [formData, setFormData] = useState({
@@ -11,21 +14,25 @@ function AddProductAdminForm() {
     availableUntil: '',
   });
 
+  const { registerProductMenu, addLoading, addSuccess, addLocalError } = useAdmin();
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleNewProduct = async (data) => {
-    console.log(data);
+    const result = await registerProductMenu(data);
 
-    setFormData({
-      productName: '',
-      category: '',
-      qtyAvailable: '',
-      partnerName: '',
-      availableUntil: '',
-    });
+    if (result.success === true) {
+      setFormData({
+        productName: '',
+        category: '',
+        qtyAvailable: '',
+        partnerName: '',
+        availableUntil: '',
+      });
+    }
   };
 
   const handleSubmit = (e) => {
@@ -150,6 +157,19 @@ function AddProductAdminForm() {
           />
         </div>
       </fieldset>
+
+      {addLoading && (
+        <Loader className="add-form__loader">Enviando dados do novo produto...</Loader>
+      )}
+
+      {addSuccess && (
+        <Toast
+          className="add-form__toast"
+          message={`Produto ${addSuccess} cadastrado com sucesso!`}
+        />
+      )}
+
+      {addLocalError && <Toast className="add-form__toast" message={addLocalError.message} />}
 
       <Button className="add-form__button" type="submit">
         Enviar
