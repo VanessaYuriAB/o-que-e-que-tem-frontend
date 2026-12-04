@@ -5,11 +5,28 @@ import Toast from '../../../../../shared/components/ui/toast/Toast.jsx';
 import Button from '../../../../../shared/components/ui/button/Button.jsx';
 
 function RemoveProductAdmin() {
-  const { getProducts, productsLoading, productsLocalError, products } = useAdmin();
+  const {
+    getProducts,
+    productsLoading,
+    productsLocalError,
+    products,
+    deleteProduct,
+    deleteLoading,
+    deleteErrorId,
+    deleteLocalError,
+  } = useAdmin();
 
   useEffect(() => {
     getProducts();
   }, [getProducts]);
+
+  const handleDelete = async (productId) => {
+    const confirmed = window.confirm('Deseja realmente remover este produto?');
+
+    if (!confirmed) return;
+
+    await deleteProduct(productId);
+  };
 
   if (productsLoading) {
     return <Loader className="admin__remove-loader">Buscando produtos cadastrados...</Loader>;
@@ -33,11 +50,19 @@ function RemoveProductAdmin() {
                 <p className="admin__remove-exp">Validade: {item.availableUntil}</p>
                 <p className="admin__remove-partner">Fornecedor: {item.partnerName}</p>
 
+                {deleteErrorId === item._id && (
+                  <p className="admin__remove-error">
+                    {deleteLocalError?.message || 'Falha ao deletar'}
+                  </p>
+                )}
+
                 <Button
                   className="admin__remove-button"
-                  onClick={() => console.log(`REMOVER ${item.productName}`)}
+                  type="button"
+                  onClick={() => handleDelete(item._id)}
+                  disabled={deleteLoading === item._id}
                 >
-                  Deletar {/*{removeLoading ? 'Deletando' : 'Deletar'}*/}
+                  {deleteLoading === item._id ? 'Deletando...' : 'Deletar'}
                 </Button>
               </article>
             </li>
