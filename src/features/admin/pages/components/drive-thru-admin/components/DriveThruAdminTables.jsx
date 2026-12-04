@@ -29,7 +29,7 @@ function DriveThruAdminTables({ driveThruOrders }) {
     0
   );
 
-  const confirmStatus = async (order) => {
+  const handleConfirm = async (order) => {
     const confirmed = window.confirm('Confirmar entrega deste pedido?');
 
     if (!confirmed) return;
@@ -90,7 +90,7 @@ function DriveThruAdminTables({ driveThruOrders }) {
                   <Button
                     className="tables__status-button"
                     type="button"
-                    onClick={() => confirmStatus(order)}
+                    onClick={() => handleConfirm(order)}
                     disabled={updateLoading === order._id}
                   >
                     {updateLoading === order._id ? 'Confirmando...' : `${order.status}`}
@@ -173,7 +173,7 @@ function DriveThruAdminTables({ driveThruOrders }) {
                   <Button
                     className="tables__status-button"
                     type="button"
-                    onClick={() => confirmStatus(order)}
+                    onClick={() => handleConfirm(order)}
                     disabled={updateLoading === order._id}
                   >
                     {updateLoading === order._id ? 'Confirmando...' : `${order.status}`}
