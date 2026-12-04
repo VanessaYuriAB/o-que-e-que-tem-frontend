@@ -1,10 +1,17 @@
 import { user2, user3 } from '../mocks/fakeAuthDb.js';
 import itemsMenu from './fakeMenuDb.js';
 
+const todayString = new Date().toISOString();
+
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+
+const tomorrowString = tomorrow.toISOString();
+
 const order1 = {
   _id: 'order-1',
   owner: user2._id,
-  createdAt: new Date('2026-12-01T11:09:46').toISOString(),
+  createdAt: todayString,
 
   orderNumber: '202608052114',
 
@@ -80,7 +87,7 @@ const order1 = {
 const order2 = {
   _id: 'order-2',
   owner: user3._id,
-  createdAt: new Date('2026-12-01T17:40:03').toISOString(),
+  createdAt: todayString,
 
   orderNumber: '202608053314',
 
@@ -142,7 +149,7 @@ const order2 = {
 const order3 = {
   _id: 'order-3',
   owner: user3._id,
-  createdAt: new Date('2026-12-01T18:26:32').toISOString(),
+  createdAt: tomorrowString,
 
   orderNumber: '202608053914',
 
