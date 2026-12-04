@@ -16,6 +16,10 @@ function useAdmin() {
   const [addSuccess, setAddSuccess] = useState(null);
   const [addLocalError, setAddLocalError] = useState(null);
 
+  const [products, setProducts] = useState([]);
+  const [productsLoading, setProductsLoading] = useState(false);
+  const [productsLocalError, setProductsLocalError] = useState(null);
+
   const { setGlobalErrorAction } = useAuthStore.getState();
 
   // Busca pedidos totais, para cálculos de derivados (consumido em efeito)
@@ -108,6 +112,30 @@ function useAdmin() {
     }
   };
 
+  // Busca todos os produtos do menu (consumido em efeito)
+  const getProducts = useCallback(async () => {
+    setProductsLoading(true);
+    setProductsLocalError(null);
+
+    setGlobalErrorAction(null);
+
+    try {
+      const productsData = await adminService.getAllProducts();
+
+      setProducts(productsData);
+    } catch (error) {
+      const handledError = errorHandler(error);
+
+      if (handledError.scope === 'global') {
+        setGlobalErrorAction(handledError);
+      } else if (handledError.scope === 'local') {
+        setProductsLocalError(handledError);
+      }
+    } finally {
+      setProductsLoading(false);
+    }
+  }, [setGlobalErrorAction]);
+
   return {
     loadOrders,
     ordersLoading,
@@ -121,6 +149,10 @@ function useAdmin() {
     addLoading,
     addSuccess,
     addLocalError,
+    getProducts,
+    productsLoading,
+    productsLocalError,
+    products,
   };
 }
 
