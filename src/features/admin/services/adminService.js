@@ -171,9 +171,33 @@ async function registerNewProduct(newProduct) {
   }
 }
 
+// Buscar catálogo de todos os produtos
+async function getAllProducts() {
+  try {
+    const mockFn = async () => {
+      if (FAKE_ERRORS.getAllProducts) {
+        await fakeApiError('mockFn com err = true no getAllProducts do adminService');
+      }
+
+      return await fakeApi({ itemsMenu });
+    };
+
+    const apiFn = async () => {
+      return await apiFetch('/admin/menu');
+    };
+
+    const { data } = await decideMockOrApi(mockFn, apiFn);
+
+    return Array.isArray(data?.itemsMenu) ? data.itemsMenu : [];
+  } catch (cause) {
+    throw new Error('Falha no adminService.getAllProducts', { cause });
+  }
+}
+
 export {
   getOrdersByTodayAndTomorrow,
   getSubscriptionOrdersByTodayAndTomorrow,
   confirmOrderStatus,
   registerNewProduct,
+  getAllProducts,
 };

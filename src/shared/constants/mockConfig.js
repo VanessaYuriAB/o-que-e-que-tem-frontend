@@ -37,6 +37,7 @@ const FAKE_ERRORS = {
   confirmOrderStatus: false,
 
   registerNewProduct: false,
+  getAllProducts: false,
 };
 
 export default FAKE_ERRORS;
