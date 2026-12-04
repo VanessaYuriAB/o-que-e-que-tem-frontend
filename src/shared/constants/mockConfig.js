@@ -38,6 +38,7 @@ const FAKE_ERRORS = {
 
   registerNewProduct: false,
   getAllProducts: false,
+  removeProduct: false,
 };
 
 export default FAKE_ERRORS;

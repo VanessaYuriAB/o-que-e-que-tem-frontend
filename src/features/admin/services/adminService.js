@@ -89,7 +89,10 @@ async function confirmOrderStatus(order) {
         );
 
         if (subscriptionOrder === undefined) {
-          await fakeApiError(`O pedido ${order.orderNumber} não foi localizado`, 404);
+          await fakeApiError(
+            `Falha no adminService.confirmOrderStatus: Pedido ${order.orderNumber} não encontrado`,
+            404
+          );
         }
 
         subscriptionOrder.status = 'entregue';
@@ -99,7 +102,10 @@ async function confirmOrderStatus(order) {
         const oneOffOrder = orders.find((item) => item._id === order._id);
 
         if (oneOffOrder === undefined) {
-          await fakeApiError(`O pedido ${order.orderNumber} não foi localizado`, 404);
+          await fakeApiError(
+            `Falha no adminService.confirmOrderStatus: Pedido ${order.orderNumber} não encontrado`,
+            404
+          );
         }
 
         oneOffOrder.status = 'entregue';
@@ -194,10 +200,47 @@ async function getAllProducts() {
   }
 }
 
+// Remover produto
+async function removeProduct(productId) {
+  try {
+    const mockFn = async () => {
+      if (FAKE_ERRORS.removeProduct) {
+        await fakeApiError('mockFn com err = true no removeProduct do adminService');
+      }
+
+      // Simula a remoção do produto no banco de dados, apenas para desenvolver o fluxo
+      const productIndex = itemsMenu.findIndex((item) => item._id === productId);
+
+      if (productIndex === -1) {
+        await fakeApiError(
+          `Falha no adminService.removeProduct: Produto ${productId} não encontrado`,
+          404
+        );
+      }
+
+      itemsMenu.splice(productIndex, 1);
+
+      return await fakeApi(null, 204); // 204 No Content
+    };
+
+    const apiFn = async () => {
+      return await apiFetch(`/admin/menu/${productId}`, {
+        method: 'DELETE',
+        // sem reqBody > sem header (definido em apiFetch)
+      });
+    };
+
+    await decideMockOrApi(mockFn, apiFn); // 204 No Content
+  } catch (cause) {
+    throw new Error('Falha no adminService.removeProduct', { cause });
+  }
+}
+
 export {
   getOrdersByTodayAndTomorrow,
   getSubscriptionOrdersByTodayAndTomorrow,
   confirmOrderStatus,
   registerNewProduct,
   getAllProducts,
+  removeProduct,
 };
