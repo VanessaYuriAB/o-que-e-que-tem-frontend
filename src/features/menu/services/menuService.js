@@ -21,7 +21,13 @@ async function getMenu() {
         }
       }, 10000);
 
-      return await fakeApi({ itemsMenu });
+      const today = new Date().toISOString().split('T')[0];
+
+      const validItems = itemsMenu.filter(
+        (item) => item.qtyAvailable > 0 && item.availableUntil >= today
+      );
+
+      return await fakeApi({ validItems });
     };
 
     const apiFn = async () => {
@@ -30,7 +36,7 @@ async function getMenu() {
 
     const { data } = await decideMockOrApi(mockFn, apiFn); // pq a resposta é configurada como { data: ..., status: ... }, tanto em fakeApi quando em api
 
-    return Array.isArray(data?.itemsMenu) ? data.itemsMenu : [];
+    return Array.isArray(data?.validItems) ? data.validItems : [];
   } catch (cause) {
     // Erro HTTP ou de rede
     // Mantém erros originais da apiFetch (ou fakes), adicionando contexto - cause tem type, status e data/message; o contexto está na mensagem

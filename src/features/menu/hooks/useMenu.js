@@ -19,6 +19,7 @@ function useMenu() {
 
       try {
         const menuData = await getMenu();
+
         setMenuItems(menuData);
       } catch (error) {
         /*
