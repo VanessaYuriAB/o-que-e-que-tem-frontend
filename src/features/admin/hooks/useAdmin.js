@@ -20,6 +20,10 @@ function useAdmin() {
   const [productsLoading, setProductsLoading] = useState(false);
   const [productsLocalError, setProductsLocalError] = useState(null);
 
+  const [deleteLoading, setDeleteLoading] = useState(null); // por _id
+  const [deleteErrorId, setDeleteErrorId] = useState(null); // por _id
+  const [deleteLocalError, setDeleteLocalError] = useState(null);
+
   const { setGlobalErrorAction } = useAuthStore.getState();
 
   // Busca pedidos totais, para cálculos de derivados (consumido em efeito)
@@ -136,6 +140,33 @@ function useAdmin() {
     }
   }, [setGlobalErrorAction]);
 
+  // Deletar produto do menu
+  const deleteProduct = async (productId) => {
+    setDeleteLoading(productId);
+    setDeleteErrorId(null);
+    setDeleteLocalError(null);
+
+    setGlobalErrorAction(null);
+
+    try {
+      await adminService.removeProduct(productId);
+
+      await getProducts();
+    } catch (error) {
+      const handledError = errorHandler(error);
+
+      setDeleteErrorId(productId);
+
+      if (handledError.scope === 'global') {
+        setGlobalErrorAction(handledError);
+      } else if (handledError.scope === 'local') {
+        setDeleteLocalError(handledError);
+      }
+    } finally {
+      setDeleteLoading(null);
+    }
+  };
+
   return {
     loadOrders,
     ordersLoading,
@@ -153,6 +184,10 @@ function useAdmin() {
     productsLoading,
     productsLocalError,
     products,
+    deleteProduct,
+    deleteLoading,
+    deleteErrorId,
+    deleteLocalError,
   };
 }
 
