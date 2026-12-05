@@ -24,6 +24,10 @@ function useAdmin() {
   const [deleteErrorId, setDeleteErrorId] = useState(null); // por _id
   const [deleteLocalError, setDeleteLocalError] = useState(null);
 
+  const [msgs, setMsgs] = useState([]);
+  const [msgsLoading, setMsgsLoading] = useState(false);
+  const [msgsLocalError, setMsgsLocalError] = useState(null);
+
   const { setGlobalErrorAction } = useAuthStore.getState();
 
   // Busca pedidos totais, para cálculos de derivados (consumido em efeito)
@@ -140,7 +144,7 @@ function useAdmin() {
     }
   }, [setGlobalErrorAction]);
 
-  // Deletar produto do menu
+  // Deleta produto do menu
   const deleteProduct = async (productId) => {
     setDeleteLoading(productId);
     setDeleteErrorId(null);
@@ -167,6 +171,32 @@ function useAdmin() {
     }
   };
 
+  // Busca mensagens não respondidas
+  const getMsgs = useCallback(async () => {
+    setMsgsLoading(true);
+    setMsgsLocalError(null);
+
+    setGlobalErrorAction(null);
+
+    try {
+      const msgsData = await adminService.getMsgsToReply();
+
+      console.log('msgs', msgsData);
+
+      setMsgs(msgsData);
+    } catch (error) {
+      const handledError = errorHandler(error);
+
+      if (handledError.scope === 'global') {
+        setGlobalErrorAction(handledError);
+      } else if (handledError.scope === 'local') {
+        setMsgsLocalError(handledError);
+      }
+    } finally {
+      setMsgsLoading(false);
+    }
+  }, [setGlobalErrorAction]);
+
   return {
     loadOrders,
     ordersLoading,
@@ -188,6 +218,10 @@ function useAdmin() {
     deleteLoading,
     deleteErrorId,
     deleteLocalError,
+    getMsgs,
+    msgsLoading,
+    msgsLocalError,
+    msgs,
   };
 }
 
