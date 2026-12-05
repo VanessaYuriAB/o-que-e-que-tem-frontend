@@ -39,6 +39,8 @@ const FAKE_ERRORS = {
   registerNewProduct: false,
   getAllProducts: false,
   removeProduct: false,
+
+  getMsgsToReply: false,
 };
 
 export default FAKE_ERRORS;

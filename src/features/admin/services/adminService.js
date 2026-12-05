@@ -6,6 +6,7 @@ import decideMockOrApi from '../../../shared/utils/helperMockOrApi.js';
 import subscriptionOrders from '../../../mocks/fakeSubscriptionOrdersDb.js';
 import { todayString, tomorrowString } from '../utils/getLocalDateString.js';
 import itemsMenu from '../../../mocks/fakeMenuDb.js';
+import messages from '../../../mocks/fakeMessagesDb.js';
 
 // Buscar pedidos avulsos por data atual e data seguinte
 async function getOrdersByTodayAndTomorrow() {
@@ -236,6 +237,37 @@ async function removeProduct(productId) {
   }
 }
 
+// Buscar mensagens não respondidas
+async function getMsgsToReply() {
+  try {
+    const mockFn = async () => {
+      if (FAKE_ERRORS.getMsgsToReply) {
+        await fakeApiError('mockFn com err = true no getMsgsToReply do adminService');
+      }
+
+      console.log('messages', messages);
+
+      const msgsToReply = messages.filter((msg) => msg.status === false);
+
+      const sortedMsgs = msgsToReply.toSorted(
+        (a, b) => new Date(a.createdAt) - new Date(b.createdAt)
+      );
+
+      return await fakeApi(sortedMsgs);
+    };
+
+    const apiFn = async () => {
+      return await apiFetch('/admin/messages');
+    };
+
+    const { data } = await decideMockOrApi(mockFn, apiFn);
+
+    return Array.isArray(data) ? data : [];
+  } catch (cause) {
+    throw new Error('Falha no adminService.getMsgsToReply', { cause });
+  }
+}
+
 export {
   getOrdersByTodayAndTomorrow,
   getSubscriptionOrdersByTodayAndTomorrow,
@@ -243,4 +275,5 @@ export {
   registerNewProduct,
   getAllProducts,
   removeProduct,
+  getMsgsToReply,
 };
