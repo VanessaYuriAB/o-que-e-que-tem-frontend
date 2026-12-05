@@ -251,6 +251,13 @@ A equipe de triagem atua em duas frentes:
 - Página de receitas com campo para busca
 - Página institucional Sobre Nós
 - Página institucional Nosso Impacto
+- Painel administrativo
+- Consulta de pedidos para hoje e amanhã (avulsos e de assinatura)
+- Atualização de status de pedidos integrada ao dashboard
+- Cadastro de novos produtos do cardápio
+- Visualização administrativa dos produtos registrados
+- Remoção de produtos cadastrados
+- Controle de acesso baseado em papéis (`RBAC`)
 - Persistência de desenvolvimento simulada através de `Mock API`
 - Gerenciamento de estado com `Zustand`
 - Tratamento padronizado de erros
@@ -984,6 +991,11 @@ npm run format
 - Página de receitas
 - Página Sobre Nós
 - Página Nosso Impacto
+- Painel administrativo (estrutura)
+- Atualização de status de pedidos (avulsos e de assinatura)
+- Cadastro de produtos
+- Consulta administrativa de produtos
+- Exclusão de produtos
 - Mock API
 - Zustand
 - Proteção de rotas
@@ -1248,6 +1260,22 @@ Histórico
 Rastreamento
 ```
 
+### Construção do painel administrativo
+
+A evolução do projeto para um cenário mais próximo de aplicações reais exigiu a criação de um módulo
+administrativo independente da experiência do usuário final.
+
+Foram implementados fluxos para:
+
+- consulta de produtos cadastrados;
+- cadastro de novos produtos;
+- remoção segura de produtos;
+- atualização de status de pedidos;
+- sincronização imediata da interface após operações administrativas.
+
+Esse processo exigiu cuidados com gerenciamento de estado, feedback visual de carregamento,
+tratamento de erros e atualização consistente dos dados exibidos no dashboard.
+
 [Voltar ao topo 🔝](#top)
 
 ---
@@ -1362,6 +1390,10 @@ do usuário, modelagem de negócio e flexibilidade dos fluxos da aplicação.
 - Incrição de parceria (mercados)
 - Home
 - Receitas
+- Dashboard administrativo para gerenciamento operacional
+- Atualização de status de pedidos
+- Cadastro de produtos
+- Remoção de produtos
 
 #### Em desenvolvimento
 
