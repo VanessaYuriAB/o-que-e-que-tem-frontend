@@ -268,6 +268,38 @@ async function getMsgsToReply() {
   }
 }
 
+// Responder mensagem
+async function replyMessage(msgData) {
+  try {
+    const mockFn = async () => {
+      if (FAKE_ERRORS.replyMessage) {
+        await fakeApiError('mockFn com err = true no replyMessage do adminService');
+      }
+
+      // Simula a atualização no servidor, sem persistência local + envio de notificação, apenas para desenvolver o fluxo
+      const msg = messages.find((message) => message._id === msgData._id);
+
+      msg.status = true;
+      msg.responseAt = new Date();
+      msg.response = msgData.response;
+
+      return await fakeApi(null, 204); // 204 No Content
+    };
+
+    const apiFn = async () => {
+      return await apiFetch(`/admin/messages/${msgData._id}`, {
+        method: 'POST',
+        // header já definido em apiFetch
+        reqBody: { response: msgData.response, method: msgData.method },
+      });
+    };
+
+    await decideMockOrApi(mockFn, apiFn); // 204 No Content
+  } catch (cause) {
+    throw new Error('Falha no adminService.replyMessage', { cause });
+  }
+}
+
 export {
   getOrdersByTodayAndTomorrow,
   getSubscriptionOrdersByTodayAndTomorrow,
@@ -276,4 +308,5 @@ export {
   getAllProducts,
   removeProduct,
   getMsgsToReply,
+  replyMessage,
 };

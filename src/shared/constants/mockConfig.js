@@ -41,6 +41,7 @@ const FAKE_ERRORS = {
   removeProduct: false,
 
   getMsgsToReply: false,
+  replyMessage: false,
 };
 
 export default FAKE_ERRORS;
