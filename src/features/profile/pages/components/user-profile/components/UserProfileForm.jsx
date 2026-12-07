@@ -30,6 +30,12 @@ function UserProfileForm() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    // Regex para textarea, já que não aplica pattern
+    if (/[<>]/.test(value)) {
+      return;
+    }
+
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
@@ -204,7 +210,7 @@ function UserProfileForm() {
           className={`user-form__textarea ${styles['profile-form__textarea']}`}
           id="infoText"
           name="infoText"
-          pattern="^[^<>]*$" /* bloqueia os caracteres < e > */
+          /* bloqueio de caracteres < e > definido no onChange */
           title="Informações relevantes, exemplo: ponto de referência ou contato para entrega (nome, tel e RG/CPF)."
           placeholder="Opcional. Por exemplo, um ponto de referência ou um contato oficial para entrega (nome, tel e RG/CPF)."
           value={formData.infoText}

@@ -43,6 +43,11 @@ function PackForm(props) {
   const handleChange = (e) => {
     const { name, value } = e.target;
 
+    // Regex para textarea, já que não aplica pattern
+    if (/[<>]/.test(value)) {
+      return;
+    }
+
     setFormData((prevData) => {
       return { ...prevData, [name]: value };
     });
@@ -414,7 +419,7 @@ function PackForm(props) {
             className={styles.form__textarea}
             id="infoText"
             name="infoText"
-            pattern="^[^<>]*$" /* bloqueia os caracteres < e > */
+            /* bloqueio de caracteres < e > definido no onChange */
             title="Informações relevantes, exemplo: ponto de referência ou contato para entrega (nome, tel e RG/CPF)."
             placeholder="Opcional. Ex: um ponto de referência ou um contato oficial para entrega (nome, tel e RG/CPF)."
             value={formData.infoText}

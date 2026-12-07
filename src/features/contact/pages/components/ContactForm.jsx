@@ -24,6 +24,12 @@ function ContactForm() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    // Regex para textarea, já que não aplica pattern
+    if (/[<>]/.test(value)) {
+      return;
+    }
+
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
@@ -127,7 +133,7 @@ function ContactForm() {
             className={styles.form__textarea}
             id="message"
             name="message"
-            pattern="^[^<>]+$" /* bloqueia os caracteres < e > */
+            /* bloqueio de caracteres < e > definido no onChange */
             title="Sua mensagem."
             placeholder="Deixa aqui sua mensagem para gente. Não é permitido o uso de '<' e '>', por questões de segurança."
             value={formData.message}
