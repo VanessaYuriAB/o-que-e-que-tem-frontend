@@ -28,6 +28,10 @@ function useAdmin() {
   const [msgsLoading, setMsgsLoading] = useState(false);
   const [msgsLocalError, setMsgsLocalError] = useState(null);
 
+  const [replyLoading, setReplyLoading] = useState(null); // por _id
+  const [replyErrorId, setReplyErrorId] = useState(null); // por _id
+  const [replyLocalError, setReplyLocalError] = useState(null);
+
   const { setGlobalErrorAction } = useAuthStore.getState();
 
   // Busca pedidos totais, para cálculos de derivados (consumido em efeito)
@@ -197,6 +201,39 @@ function useAdmin() {
     }
   }, [setGlobalErrorAction]);
 
+  // Responde mensagem
+  const replyMsg = async (responseData) => {
+    const { msg, reply } = responseData;
+
+    if (!reply?.trim()) {
+      return;
+    }
+
+    setReplyLoading(msg._id);
+    setReplyErrorId(null);
+    setReplyLocalError(null);
+
+    setGlobalErrorAction(null);
+
+    try {
+      await adminService.replyMessage({ ...msg, response: reply });
+
+      await getMsgs();
+    } catch (error) {
+      const handledError = errorHandler(error);
+
+      setReplyErrorId(msg._id);
+
+      if (handledError.scope === 'global') {
+        setGlobalErrorAction(handledError);
+      } else if (handledError.scope === 'local') {
+        setReplyLocalError(handledError);
+      }
+    } finally {
+      setReplyLoading(null);
+    }
+  };
+
   return {
     loadOrders,
     ordersLoading,
@@ -222,6 +259,10 @@ function useAdmin() {
     msgsLoading,
     msgsLocalError,
     msgs,
+    replyMsg,
+    replyLoading,
+    replyErrorId,
+    replyLocalError,
   };
 }
 
