@@ -5,7 +5,7 @@
 > MVP de uma plataforma digital sustentável para redução do desperdício alimentar através da
 > transformação de produtos próximos ao vencimento em sopas, cremes e patês personalizados.
 
-[![Deploy na Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://o-que-e-que-tem-frontend.vercel.app)
+[![Deploy na Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://o-que-e-que-tem.vercel.app)
 
 ![Vite](https://img.shields.io/badge/Vite-646CFF)
 ![React 19](https://img.shields.io/badge/React_19-61DAFB)
