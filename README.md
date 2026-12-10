@@ -289,6 +289,7 @@ A equipe de triagem atua em duas frentes:
 - Componentes reutilizáveis
 - Separação de responsabilidades
 - Acessibilidade desde o início do desenvolvimento
+- Headers de segurança configurados para deploy (`Content Security Policy` via Vercel)
 
 [Voltar ao topo 🔝](#top)
 
