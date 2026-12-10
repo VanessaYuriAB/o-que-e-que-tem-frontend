@@ -2,19 +2,21 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <!-- CSP DEV: usada apenas para desenvolvimento local -->
+    <!-- CSP utilizada durante desenvolvimento local e testes de integração. A configuração de produção é definida via header no vercel.json. Descomentar apenas se necessário para validação local.
+
     <meta
       http-equiv="Content-Security-Policy"
       content="
         default-src 'self';
         connect-src 'self' http://localhost:3001;
         img-src 'self' data: https:;
-        script-src 'self' 'unsafe-eval';
+        script-src 'self';
         style-src 'self' 'unsafe-inline';
         frame-src https://www.youtube.com https://www.youtube-nocookie.com;
       "
     />
-    <!-- -->
+
+    -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Vanessa Yuri A. Brito" />
