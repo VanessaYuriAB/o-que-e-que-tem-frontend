@@ -110,7 +110,7 @@ function PackCart() {
                 </dd>
               </div>
 
-              {user?.subscription !== true && (
+              {user?.subscriptionDetails?.status !== true && (
                 <>
                   <div className={styles['pack__details-line']}></div>
                   <div className={styles['pack__details-box']}>
