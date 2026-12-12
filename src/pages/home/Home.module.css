@@ -85,7 +85,7 @@
       'aside title'
       'aside subtitle'
       'aside description'
-      'aside div-content';
+      'div-content div-content';
     column-gap: 2rem;
     grid-template-columns: 30% 70%;
     width: 95%;
@@ -93,6 +93,7 @@
 
   .home__title {
     grid-area: title;
+    margin-bottom: 0.5rem;
   }
 
   .home__subtitle {
@@ -101,6 +102,8 @@
 
   .home__description {
     grid-area: description;
+    width: 90%;
+    margin-inline: auto;
   }
 
   .home__content {
@@ -122,6 +125,7 @@
 
   .home__aside {
     grid-area: aside;
+    margin-top: 0;
   }
 
   .home__weather {

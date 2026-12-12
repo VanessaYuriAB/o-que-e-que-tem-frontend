@@ -71,23 +71,14 @@ function Home() {
 
       <aside className={styles.home__aside}>
         <article className={styles.home__weather}>
-          <h3 className={styles['home__weather-title']}>Como está o clima hoje?</h3>
+          <h3 className={styles['home__weather-title']}>Previsão do tempo (SP)</h3>
           <div className={styles['home__weather-content']}>
-            <p>Construindo informações...</p>
+            <span>12 de dezembro</span>
+            <p>☀️ 31°C / Ensolarado</p>
+            <p>Máxima: 31°C</p>
+            <p>Mínima: 22°C</p>
+            <p>Que tal um patê acompanhado de torradas?</p>
           </div>
-        </article>
-        <article className={styles.home__recipes}>
-          <h3 className={styles['home__recipes-title']}>Receitas</h3>
-          <section className={styles['home__recipe-soup']}>
-            <h4 className={styles['home__recipe-soup-title']}>Sopa</h4>
-            <h5 className={styles['home__recipe-soup-subtitle']}>Canja</h5>
-            <p>Construindo informações...</p>
-          </section>
-          <section className={styles['home__recipe-pate']}>
-            <h4 className={styles['home__recipe-pate-title']}>Patê</h4>
-            <h5 className={styles['home__recipe-pate-subtitle']}>De grão de bico</h5>
-            <p>Construindo informações...</p>
-          </section>
         </article>
       </aside>
     </section>
