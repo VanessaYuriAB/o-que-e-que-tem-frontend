@@ -73,9 +73,22 @@ export async function sendOrderToServer(order) {
     };
 
     const apiFn = async () => {
+      // Envia apenas os campos permitidos pela validação do endpoint no backend
+      const orderPayload = {
+        ...order,
+        itemsSnapshot: order.itemsSnapshot.map((item) => {
+          return {
+            _id: item._id,
+            productName: item.productName,
+            category: item.category,
+            partnerName: item.partnerName,
+          };
+        }),
+      };
+
       return await apiFetch('/orders', {
         method: 'POST',
-        reqBody: order,
+        reqBody: orderPayload,
       });
     };
 

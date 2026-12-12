@@ -147,9 +147,22 @@ export async function sendSubscriptionOrderToServer(subscriptionOrder) {
     };
 
     const apiFn = async () => {
+      // Envia apenas os campos permitidos pela validação do endpoint no backend
+      const subscriptionOrderPayload = {
+        ...subscriptionOrder,
+        itemsSnapshot: subscriptionOrder.itemsSnapshot.map((item) => {
+          return {
+            _id: item._id,
+            productName: item.productName,
+            category: item.category,
+            partnerName: item.partnerName,
+          };
+        }),
+      };
+
       return await apiFetch('/subscriptions/orders', {
         method: 'POST',
-        reqBody: subscriptionOrder,
+        reqBody: subscriptionOrderPayload,
       });
     };
 
