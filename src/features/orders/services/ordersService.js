@@ -50,11 +50,19 @@ export async function sendOrderToServer(order) {
         await fakeApiError('mockFn com err = true no sendOrderToServer do ordersService');
       }
 
+      const mealAmount =
+        order.meal === 'sopa' ? 25 : order.meal === 'creme' ? 30 : order.meal === 'pate' ? 35 : 0;
+
+      const methodAmount = order.method === 'delivery' ? 10 : 0;
+
+      const totalAmount = mealAmount + methodAmount;
+
       const mockOrder = {
         _id: 'order-mock',
         owner: user?._id ?? null,
         createdAt: new Date().toISOString(),
         orderNumber: generateMockOrderNumber('orderType'),
+        amount: totalAmount,
         ...order,
       };
 
